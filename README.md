@@ -10,7 +10,7 @@ Server-side currency and remote-spam protection modules for Roblox. Pure Luau, n
 ## 설치 / Install
 - **Rojo:** `src` 폴더를 프로젝트에 포함합니다 (`default.project.json` 참고).
 - **직접 복사:** `src/Wallet.luau`, `src/RateLimiter.luau`를 ModuleScript로 붙여 넣습니다.
-- **Wally:** 패키지로 배포하면 `wally.toml`의 `SCOPE`를 본인 계정명으로 바꿔 사용합니다.
+- **Wally:** 패키지로 배포하면 `wally.toml`의 `hanyongchan` 스코프로 배포할 수 있습니다.
 
 ## Wallet
 ```lua
