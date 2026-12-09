@@ -1,0 +1,11 @@
+{
+  "name": "luau-wallet",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "LuauWallet": {
+        "$path": "src"
+      }
+    }
+  }
+}
