@@ -10,6 +10,13 @@
 
 local MAX_SAFE_INTEGER = 2 ^ 53 -- 이 이상은 Luau(double)에서 정확히 표현 불가
 
+-- Roblox에서는 task.spawn, 그 외 환경(Lune 등)에서는 즉시 호출
+local spawn: (any, ...any) -> () = if (task :: any) ~= nil
+	then (task :: any).spawn
+	else function(fn: any, ...)
+		fn(...)
+	end
+
 export type Entry = {
 	delta: number,
 	reason: string,
@@ -102,7 +109,7 @@ local function record(self: Wallet, delta: number, reason: string, oldBalance: n
 		table.remove(self._log, 1)
 	end
 	for _, listener in self._listeners do
-		task.spawn(listener, self._balance, oldBalance, reason)
+		spawn(listener, self._balance, oldBalance, reason)
 	end
 end
 
@@ -146,7 +153,11 @@ end
 
 --- 거래 기록 사본 (원본 수정 방지)
 function Wallet.getLog(self: Wallet): { Entry }
-	return table.clone(self._log)
+	local copy = table.create(#self._log)
+	for i, entry in self._log do
+		copy[i] = table.clone(entry)
+	end
+	return copy
 end
 
 return Wallet
